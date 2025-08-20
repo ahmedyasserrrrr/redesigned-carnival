@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masaaar Landing Page</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *{margin:0; padding:0; box-sizing:border-box; }
+
+    body { background:#fff; }
+
+    /* Header */
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:20px 30px; background:#fff;
+      position:fixed; width:100%; top:0; left:0; z-index:1000;
+      border-bottom:1px solid #eee;
+    }
+    .brand{display:flex; align-items:center; gap:10px;}
+    .brand img{height:40px; width:auto;}
+    .brand .logo{font-weight:bold; font-size:26px; color:#003366; font-style:italic; transform:skewX(-8deg); letter-spacing:1px;}
+
+    .menu-toggle{font-size:26px; cursor:pointer; background:none; border:none; color:#000; transition:transform 0.4s ease;}
+    .menu-toggle.rotate{transform:rotate(180deg);}
+
+    /* Sidebar */
+    .sidebar{position:fixed; top:60px; right:-250px; width:250px; height:100%; background:rgba(0, 0, 0, 0.527); color:#fff; padding:40px 20px; transition:0.4s; z-index:999;}
+    .sidebar.active{right:0;}
+    .sidebar ul{list-style:none; margin-top:20px;}
+    .sidebar ul li{margin:20px 0; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:10px;}
+    .sidebar ul li a{color:#fff; text-decoration:none; font-size:18px; display:block;}
+
+    /* Hero Section */
+    .hero {
+      position:relative;
+      width:100%;
+      height:100vh;
+      background:url('img/pexels-abid-ali-150086727-10647324.jpg') no-repeat center center/cover;
+    }
+
+    /* Form */
+    .form-box {
+      background:rgba(255, 255, 255, 0.78);
+      padding:30px;
+      width:550px;
+      position:absolute;
+      top:50%; right:5%;
+      transform:translateY(-50%);
+      border:1px solid #ccc;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-box h2{margin-bottom:30px; font-size:23px; color:#000;}
+    .form-box input[type="text"], .form-box input[type="email"]{
+      width:100%; padding:14px; margin:14px 0; border:none; border-bottom:1px solid #000; background:transparent; font-size:15px;
+    }
+    .form-box label{font-size:14px; display:block; margin:18px 0; color:#333;}
+    .form-box button{
+      width:100%; padding:12px; background:#000; color:#fff; border:none; margin-top:25px; cursor:pointer; font-size:17px; font-weight:bold;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position:fixed; bottom:0; left:0; width:100%; background:#022c3d; color:#fff;
+      padding:22px 60px; font-size:15px; display:flex; justify-content:space-between; align-items:center;
+    }
+    .bottom-bar .info{display:grid; grid-template-columns: repeat(3, 1fr); gap:60px; flex:1;}
+    .bottom-bar .info div{display:flex; flex-direction:column; font-size:13px; color:#cfd6dc;}
+    .bottom-bar .info div span{font-weight:600; color:#fff; font-size:17px; margin-top:4px;}
+    .bottom-bar button{background:#e3834a; color:#fff; border:none; padding:14px 28px; cursor:pointer; font-weight:bold; font-size:16px; border-radius:2px; transition:0.3s ease; margin-left:40px; white-space:nowrap;}
+    .bottom-bar button:hover{background:#c56c36;}
+
+    /* Responsive */
+    @media(max-width:768px){
+      .hero{height:250px; background-size:cover; margin-top:70px;} /* صورة صغيرة */
+      
+      .form-box{
+        position:relative;
+        top:auto; right:auto; transform:none;
+        width:90%;
+        margin:20px auto 120px auto; /* يبقى بعد الصورة */
+      }
+
+      .bottom-bar{justify-content:center; padding:20px;}
+      .bottom-bar .info{display:none;}
+      .bottom-bar button{margin-left:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <img src="img/Masaar-2-logo.svg" alt="Logo">
+      <div class="logo"></div>
+    </div>
+    <button class="menu-toggle" onclick="toggleSidebar()" id="menuBtn">
+      <i class="fa-solid fa-bars-staggered"></i>
+    </button>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero"></section>
+
+  <!-- Form (بيكون بعد الصورة في الموبايل) -->
+  <div class="form-box">
+    <h2>Register Your Interest Now</h2>
+    <input type="text" placeholder="Full name*" required>
+    <input type="email" placeholder="Email*" required>
+    <div style="display:flex; gap:12px;">
+      <input type="text" placeholder="Country code*" style="flex:1;">
+      <input type="text" placeholder="Phone number*" style="flex:2;">
+    </div>
+    <label><input type="checkbox"> I have read and consent to the Privacy policy</label>
+    <button type="submit">Send</button>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="info">
+      <div>Project <h2>Masaar 3</h2></div>
+      <div>Unit type <h2>2-bedroom Townhouses</h2></div>
+      <div>Price from <h2>AED 1.57M*</h2></div>
+    </div>
+    <button>Register your interest</button>
+  </div>
+
+  <script>
+    function toggleSidebar(){
+      const sidebar=document.getElementById('sidebar');
+      const menuBtn=document.getElementById('menuBtn');
+      const icon=menuBtn.querySelector('i');
+
+      sidebar.classList.toggle('active');
+      menuBtn.classList.add('rotate');
+      setTimeout(()=> menuBtn.classList.remove('rotate'), 400);
+
+      if(sidebar.classList.contains('active')){
+        icon.className='fa-solid fa-xmark';
+      } else {
+        icon.className='fa-solid fa-bars-staggered';
+      }
+    }
+  </script>
+
+
+
+  <style>
+ 
+
+    .secA1{
+      --text:#3b3b3b;
+      --muted:#6c6c6c;
+      --brand:#d87d2e;
+      max-width:1200px;
+      margin:auto;
+      padding:40px 16px 70px;
+      color:var(--text);
+      line-height:1.7;
+    }
+
+    .txtA1{
+      font-size:25px;
+      color:#6c6c6c;
+      margin-bottom:26px;
+    }
+    .txtA1 p{margin:0 0 10px}
+
+    .ttlA1{
+      font-size:32px;
+      font-weight:800;
+      margin:24px 0 20px;
+      color:#6c6c6c;
+      text-align:left;
+    }
+
+    .gridA1{
+      display:grid;
+      gap:22px;
+      grid-template-columns: repeat(2,1fr); /* موبايل = 2 */
+      margin-top:10px;
+    }
+    @media(max-width:480px){
+      .gridA1{grid-template-columns:1fr;} /* موبايل صغير جدا = 1 */
+    }
+    @media(min-width:980px){
+      .gridA1{grid-template-columns: repeat(3,1fr);} /* ديسكتوب = 3 */
+    }
+
+    .boxA1{
+      padding:5px 5px;
+      text-align:left;
+      transition:transform .15s ease;
+    }
+    .boxA1:hover{
+      transform:translateY(-2px);
+    }
+
+    .icoA1{
+      margin-bottom:10px;
+    }
+    .icoA1 i{
+      font-size:29px;
+      color:var(--brand);
+    }
+    .boxA1 h3{
+      margin:0 0 6px;
+      font-size:25px;
+      line-height:1.3;
+      color:#6c6c6c;
+      font-weight:800;
+    }
+    .boxA1 p{
+      margin:0;
+      font-size:18.5px;
+      color:var(--muted);
+    }
+  </style>
+
+
+  <section class="secA1">
+
+    <div class="txtA1">
+      <p>
+        Following the tremendous response to Masaar, the much-anticipated reveal and release of Arada’s second
+        forested community in Sharjah – Masaar 2 – is finally here.
+      </p>
+      <p>
+        Every home from 2-bed townhouses to 5-room signature villas offers access to premium sports and fitness
+        amenities, including green spaces, running and cycling tracks, and a swimmable forest lagoon with waterfall.
+      </p>
+    </div>
+
+    <h2 class="ttlA1">Key features</h2>
+
+    <div class="gridA1">
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-water"></i></div>
+        <h3>Swimmable forest lagoon with waterfall</h3>
+        <p>A large-scale crystal-clear lake surrounded by trees with facilities including a café.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-bicycle"></i></div>
+        <h3>Cycling Path Proximity</h3>
+        <p>Enjoy easy access to a 3 kilometer cycling path for an active lifestyle.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-music"></i></div>
+        <h3>Entertainment &amp; Retail</h3>
+        <p>Conveniently located near vibrant entertainment and retail areas.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-dumbbell"></i></div>
+        <h3>Sports Facilities</h3>
+        <p>Access a variety of sports facilities within easy reach to enable your family to stay fit and healthy.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-regular fa-window-maximize"></i></div>
+        <h3>Modern Design</h3>
+        <p>Contemporary homes feature natural light from floor-to-ceiling windows.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-tree"></i></div>
+        <h3>Properties in Tune with Nature</h3>
+        <p>Every home integrates trees into its design, blending nature with architecture.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-house"></i></div>
+        <h3>Smart Homes</h3>
+        <p>Each home includes cutting-edge smart home features as standard.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-kitchen-set"></i></div>
+        <h3>European Appliances</h3>
+        <p>Homes come equipped with European cooker, hood, and washer/dryer.</p>
+      </div>
+
+      <div class="boxA1">
+        <div class="icoA1"><i class="fa-solid fa-seedling"></i></div>
+        <h3>Natural Green Spine</h3>
+        <p>Direct access to forested jogging tracks, walks, and quiet zones.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+
+    <style>
+
+
+    .section-images {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px; /* المسافة الصغيرة بين الصورتين */
+      padding: 0; /* بدون حواف */
+    }
+
+    .section-images img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .image-box {
+      flex: 1;
+    }
+
+    /* للموبايل */
+    @media (max-width: 768px) {
+      .section-images {
+        flex-direction: column;
+      }
+      .section-images .image-box {
+        margin-bottom: 10px; /* نفس المسافة بينهم */
+      }
+    }
+  </style>
+
+
+  <section class="section-images">
+    <div class="image-box">
+            <img src="img/facilities.jpg" alt="صورة 2">
+
+    </div>
+    <div class="image-box">
+            <img src="img/facilities-2.jpg" alt="صورة 1">
+
+    </div>
+  </section>
+
+  <style>
+ 
+
+    .payment-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px 40px;
+    }
+
+    .payment-header {
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      text-align: left;
+      color: #1a2e25;
+    }
+
+    .payment-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0;
+    }
+
+    .payment-item {
+      flex: 1;
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .payment-item strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      color: #555;
+    }
+
+    /* النص تحت الرقم مزوّح لليمين */
+    .payment-item span {
+      font-size: 16px;
+      color: #555;
+      margin-top: 6px;
+      align-self: flex-end; /* هنا بدّلناها بدل الشمال = يمين */
+    }
+
+    /* صورة فل وِدث */
+    .payment-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .payment-header {
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #1a2e25;
+    }
+      .payment-grid {
+        flex-direction: column;
+        gap: 35px;
+        align-items: center;
+      }
+      .payment-item {
+        align-items: flex-start;
+      }
+      .payment-item strong {
+        font-size: 28px;
+      }
+      .payment-item span {
+        align-self: flex-start; /* في الموبايل يرجع شمال عشان يبقى شكله مرتب */
+      }
+    }
+  </style>
+
+
+  <section class="payment-wrapper">
+    <div class="payment-header">Payment Plan</div>
+
+    <div class="payment-grid">
+      <div class="payment-item">
+        <strong>5%</strong>
+        <span>Down payment</span>
+      </div>
+      <div class="payment-item">
+        <strong>35%</strong>
+        <span>During construction</span>
+      </div>
+      <div class="payment-item">
+        <strong>60%</strong>
+        <span>On handover</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- صورة فل ويدث -->
+  <img src="img/Map-1-1536x510.jpg" alt="Payment Plan Map" class="payment-image">
+
+  <style>
+  :root{
+    --ink:#102f27;   /* لون كلمة Connectivity */
+    --mute:#8a8a8a;  /* لون الأرقام */
+    --text:#6c6c6c;  /* النصوص الرمادية */
+    --maxw:1180px;
+    --gap:110px;
+  }
+
+
+
+  /* ====== Connectivity Section ====== */
+  .connectivity-section{
+    max-width:var(--maxw);
+    margin:36px auto 28px;
+    padding:0 24px;
+  }
+
+  .connectivity-title{
+    font-weight:700;
+    color:var(--ink);
+    font-size:30px;
+    letter-spacing:0.2px;
+    margin:0 0 28px 0;
+  }
+
+  .connectivity-grid{
+    display:flex;
+    gap:var(--gap);
+    align-items:flex-start;
+  }
+
+  .connectivity-item{
+    min-width:260px;
+    line-height:1.45;
+  }
+
+  .connectivity-numblock{
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    margin-bottom:14px;
+  }
+
+  .connectivity-time{
+    font-size:56px;
+    font-weight:800;
+    color:var(--mute);
+    letter-spacing:1px;
+    line-height:0.9;
+  }
+
+  .connectivity-min{
+    font-size:20px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:0;
+  }
+
+  .connectivity-desc{
+    font-size:18px;
+    font-weight:400;
+  }
+
+  /* تعديلات خاصة بالعناصر */
+  .connectivity-item:first-child{ margin-left:2px; }
+  .connectivity-item:nth-child(2) .connectivity-numblock{ margin-bottom:12px; }
+  .connectivity-item:nth-child(3) .connectivity-numblock{ margin-bottom:12px; }
+
+  /* Responsive */
+  @media(max-width:720px){
+    .connectivity-grid{
+      flex-direction:column;
+      gap:28px;
+      align-items:center;
+      text-align:center;
+    }
+    .connectivity-title{
+      text-align:center;
+    }
+    .connectivity-item{
+      min-width:unset;
+    }
+    .connectivity-numblock{
+      justify-content:center;
+    }
+  }
+</style>
+
+
+  <div class="connectivity-section">
+    <h2 class="connectivity-title">Connectivity</h2>
+
+    <div class="connectivity-grid">
+      <div class="connectivity-item">
+        <div class="connectivity-numblock">
+          <span class="connectivity-time">02</span>
+          <span class="connectivity-min">min</span>
+        </div>
+        <div class="connectivity-desc">
+          from Nasma Central Park, Tilal Mall,<br>
+          Sharjah Mosque
+        </div>
+      </div>
+
+      <div class="connectivity-item">
+        <div class="connectivity-numblock">
+          <span class="connectivity-time">15</span>
+          <span class="connectivity-min">min</span>
+        </div>
+        <div class="connectivity-desc">
+          from Sharjah International Airport<br>
+          Free Zone (SAIF), Sharjah Botanical<br>
+          Garden
+        </div>
+      </div>
+
+      <div class="connectivity-item">
+        <div class="connectivity-numblock">
+          <span class="connectivity-time">20</span>
+          <span class="connectivity-min">min</span>
+        </div>
+        <div class="connectivity-desc">
+          from Dubai International Airport &amp;<br>
+          Sharjah Corniche
+        </div>
+      </div>
+    </div>
+  </div>
+  <br><br>
+</body>
+</html>
